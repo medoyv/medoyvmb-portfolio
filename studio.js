@@ -1,0 +1,240 @@
+'use strict';
+
+const $ = selector => document.querySelector(selector);
+const all = selector => [...document.querySelectorAll(selector)];
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+const mobile = matchMedia('(max-width: 980px)');
+const header = $('#header');
+const menu = $('.menuToggle');
+const socials = $('#socials');
+const mark = $('.mark');
+const quick = $('.quick');
+const hero = $('.hero');
+const contacts = $('#contacts');
+
+function toggleMenu(show) {
+  header.classList.toggle('expanded', show);
+  menu.setAttribute('aria-expanded', String(show));
+}
+function toggleSocials(show) {
+  socials.hidden = !show;
+  mark.setAttribute('aria-expanded', String(show));
+}
+let hideTimer;
+let pinned = false;
+function closeSocials() {
+  clearTimeout(hideTimer);
+  pinned = false;
+  toggleSocials(false);
+}
+menu.addEventListener('click', () => {
+  closeSocials();
+  toggleMenu(!header.classList.contains('expanded'));
+  if (header.classList.contains('expanded') && menu.matches(':focus-visible')) {
+    $('#mainMenu a').focus({ preventScroll: true });
+  }
+});
+mark.addEventListener('click', () => {
+  toggleMenu(false);
+  pinned = !pinned;
+  toggleSocials(pinned);
+});
+mark.addEventListener('pointerenter', event => {
+  if (event.pointerType === 'mouse') toggleSocials(true);
+});
+$('.identity').addEventListener('pointerleave', () => {
+  if (!pinned && !socials.contains(document.activeElement)) {
+    hideTimer = setTimeout(closeSocials, 200);
+  }
+});
+$('.identity').addEventListener('pointerenter', () => clearTimeout(hideTimer));
+document.addEventListener('click', event => {
+  if (!event.target.closest('.identity') || event.target.closest('a')) closeSocials();
+  if (!header.contains(event.target) || event.target.closest('a')) toggleMenu(false);
+});
+document.addEventListener('focusin', event => {
+  if (!event.target.closest('.identity')) closeSocials();
+  if (!header.contains(event.target)) toggleMenu(false);
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== 'Escape') return;
+  if (!socials.hidden) {
+    closeSocials();
+    mark.focus();
+  }
+  if (header.classList.contains('expanded')) {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
+mobile.addEventListener('change', () => toggleMenu(false));
+
+function updateHeader() {
+  const belowIntro = hero.getBoundingClientRect().bottom < 100;
+  const beforeContacts = contacts.getBoundingClientRect().top > innerHeight - 20;
+  header.classList.toggle('scrolled', scrollY > 38);
+  quick.classList.toggle('visible', belowIntro && beforeContacts);
+}
+window.addEventListener('scroll', updateHeader, { passive: true });
+window.addEventListener('resize', updateHeader);
+updateHeader();
+
+const cards = all('.project-card');
+const filters = all('.filter');
+const more = $('#moreProjects');
+const limit = 6;
+let selection = cards;
+let expanded = false;
+
+function renderCards(animateFrom = Infinity) {
+  const visible = expanded ? selection : selection.slice(0, limit);
+  cards.forEach(card => {
+    const index = visible.indexOf(card);
+    card.hidden = index < 0;
+    if (index >= animateFrom && !reducedMotion.matches && card.animate) {
+      card.getAnimations().forEach(animation => animation.cancel());
+      card.animate([
+        { opacity: 0.1, transform: 'translateY(12px)' },
+        { opacity: 1, transform: 'translateY(0)' }
+      ], { duration: 370, delay: (index - animateFrom) * 40, fill: 'backwards', easing: 'ease-out' });
+    }
+  });
+  more.hidden = selection.length <= limit;
+  more.setAttribute('aria-expanded', String(expanded));
+  more.firstChild.textContent = expanded ? 'Свернуть ' : 'Показать ещё ' + (selection.length - limit) + ' ';
+  more.querySelector('use').setAttribute('href', expanded ? '#i-up' : '#i-plus');
+}
+filters.forEach(button => button.addEventListener('click', () => {
+  if (button.getAttribute('aria-pressed') === 'true') return;
+  filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+  const filter = button.dataset.filter;
+  selection = cards.filter(card => filter === 'all' || card.dataset.category === filter);
+  expanded = false;
+  renderCards(0);
+}));
+more.addEventListener('click', () => {
+  expanded = !expanded;
+  renderCards(expanded ? limit : Infinity);
+  if (expanded) {
+    selection[limit].focus({ preventScroll: true });
+    selection[limit].scrollIntoView({ block: 'nearest' });
+  } else {
+    $('#works').scrollIntoView();
+    filters[0].focus({ preventScroll: true });
+  }
+});
+renderCards();
+
+function enableSwipe(area, step) {
+  let start;
+  area.addEventListener('touchstart', event => {
+    start = event.touches.length === 1 ? event.touches[0] : null;
+  }, { passive: true });
+  area.addEventListener('touchend', event => {
+    if (!start) return;
+    const dx = event.changedTouches[0].clientX - start.clientX;
+    const dy = event.changedTouches[0].clientY - start.clientY;
+    if (Math.abs(dx) > Math.max(50, Math.abs(dy) * 1.5)) step(dx < 0 ? 1 : -1);
+    start = null;
+  }, { passive: true });
+}
+function bindSlider(area, swipeArea, step) {
+  area.querySelector('.prev').addEventListener('click', () => step(-1));
+  area.querySelector('.next').addEventListener('click', () => step(1));
+  enableSwipe(swipeArea, step);
+}
+
+const slides = all('.slide');
+const featured = slides.map(slide => cards.find(card => card.dataset.image === slide.getAttribute('src')));
+const captions = ['Угловая кухня', 'Шкаф с подсветкой', 'Ниша у окна'];
+let slideIndex = 0;
+bindSlider(hero, hero, offset => {
+  slideIndex = (slideIndex + offset + slides.length) % slides.length;
+  slides.forEach((slide, i) => {
+    slide.classList.toggle('active', i === slideIndex);
+    slide.setAttribute('aria-hidden', String(i !== slideIndex));
+  });
+  $('#slideNo').textContent = String(slideIndex + 1).padStart(2, '0');
+  $('.track').style.setProperty('--offset', slideIndex * 100 + '%');
+  $('.hero-project span').textContent = captions[slideIndex];
+});
+
+const modal = $('#projectModal');
+const viewer = $('.viewer');
+let collection;
+let projectIndex;
+function renderProject() {
+  const card = collection[projectIndex];
+  const title = card.querySelector('.project-name').textContent;
+  $('#modalTitle').textContent = title;
+  $('#modalType').textContent = card.dataset.type;
+  $('#modalDesc').textContent = card.dataset.desc;
+  $('.position').textContent = (projectIndex + 1) + ' / ' + collection.length;
+  if (card.dataset.image === 'blueprint') {
+    viewer.replaceChildren(card.querySelector('.blueprint').cloneNode(true));
+  } else {
+    const image = new Image();
+    image.alt = card.querySelector('img').alt || title;
+    image.src = card.dataset.image;
+    image.onerror = () => {
+      image.onerror = null;
+      image.src = card.querySelector('img').src;
+    };
+    viewer.replaceChildren(image);
+  }
+}
+function openProject(group, index) {
+  collection = group;
+  projectIndex = index;
+  renderProject();
+  modal.showModal();
+  modal.scrollTop = 0;
+}
+function stepProject(offset) {
+  projectIndex = (projectIndex + offset + collection.length) % collection.length;
+  renderProject();
+}
+cards.forEach(card => card.addEventListener('click', () => openProject(selection, selection.indexOf(card))));
+$('.hero-project').addEventListener('click', () => openProject(featured, slideIndex));
+bindSlider(modal, viewer, stepProject);
+modal.addEventListener('keydown', event => {
+  if (event.key === 'ArrowLeft') stepProject(-1);
+  if (event.key === 'ArrowRight') stepProject(1);
+});
+modal.addEventListener('click', event => {
+  if (event.target !== modal) return;
+  const rect = modal.getBoundingClientRect();
+  if (event.clientX < rect.left || event.clientX > rect.right ||
+      event.clientY < rect.top || event.clientY > rect.bottom) modal.close();
+});
+$('.close').addEventListener('click', () => modal.close());
+$('#modalContact').addEventListener('click', () => modal.close());
+
+if ('IntersectionObserver' in window && !reducedMotion.matches) {
+  const reveal = new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      reveal.unobserve(target);
+      if (target.animate && !reducedMotion.matches && target.getBoundingClientRect().top > 0) {
+        target.animate([
+          { opacity: .46, transform: 'translateY(14px)' },
+          { opacity: 1, transform: 'translateY(0)' }
+        ], { duration: 540, easing: 'cubic-bezier(.22,.72,.24,1)' });
+      }
+    }
+  });
+  all('.lead, .editorial, .about-grid h2, #process li, .review h2, #faq h2, #contacts h2').forEach(element => reveal.observe(element));
+}
+
+if (/(?:^#|[?&])tgWebAppData=/.test(location.hash) || window.TelegramWebviewProxy) {
+  const sdk = document.createElement('script');
+  sdk.src = 'https://telegram.org/js/telegram-web-app.js';
+  sdk.onload = () => {
+    const app = window.Telegram?.WebApp;
+    if (app) {
+      app.ready();
+      app.expand();
+    }
+  };
+  document.head.append(sdk);
+}

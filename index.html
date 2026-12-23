@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#172e23">
+  <meta name="theme-color" content="#f3f4ee">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <meta name="color-scheme" content="light">
   <meta name="description" content="Проектирую кухни, шкафы, гардеробные и корпусную мебель по размерам помещения. 3D-модель, чертежи и файлы для производства. Работаю с заказчиками по России.">
@@ -68,15 +68,16 @@
       ]
     }
   </script>
-  <link rel="stylesheet" href="studio.css">
-  <script defer src="studio.js"></script>
+  <link rel="stylesheet" href="studio.css?v=curve1">
+  <script defer src="studio.js?v=curve1"></script>
 </head>
 <body>
 <svg class="defs" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs><symbol id="i-diag" viewBox="0 0 24 24"><path d="M5 19 19 5M5 5h14v14"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v18m-8-8 8 8 8-8"/></symbol><symbol id="i-back" viewBox="0 0 24 24"><path d="M21 12H3m8-8-8 8 8 8"/></symbol><symbol id="i-next" viewBox="0 0 24 24"><path d="M3 12h18m-8-8 8 8-8 8"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M4 12h16M12 4v16"/></symbol><symbol id="i-up" viewBox="0 0 24 24"><path d="M12 21V3m-8 8 8-8 8 8"/></symbol><symbol id="i-telegram" viewBox="0 0 24 24"><path d="M2 10.1 21.7 2.8 18 21.1l-6.2-5-3.4 3.1-.7-6.8L2 10.1Zm5.7 2.3L17 7l-6.4 7.9 1.2 1.2"/></symbol><symbol id="i-kwork" viewBox="0 0 24 24"><path d="M4 3h16v18H4zM8 7v10m0-5 8-5m-8 5 8 5"/></symbol><symbol id="i-email" viewBox="0 0 24 24"><path d="M2 5h20v14H2zM2 5l10 8L22 5"/></symbol><symbol id="i-menu" viewBox="0 0 24 24"><path d="M2 8h20M2 16h20"/></symbol><symbol id="i-ruler" viewBox="0 0 24 24"><path d="M3 15 15 3l6 6L9 21zM7 11l3 3m0-6 2 2m1-5 3 3"/></symbol><symbol id="i-cabinet" viewBox="0 0 24 24"><path d="M4 3h16v17H4zM12 3v17M9 10v3m6-3v3M6 20v2m12-2v2"/></symbol><symbol id="i-cube" viewBox="0 0 24 24"><path d="M12 2 2.8 7v10l9.2 5 9.2-5V7L12 2ZM3 7l9 5 9-5M12 12v10"/></symbol><symbol id="i-chevron" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol></defs></svg>
 <a class="skip" href="#works">Перейти к проектам</a>
 <header id="header">
   <div class="wrap bar">
-    <div class="identity">
+    <div class="nav-shell">
+      <div class="identity">
       <button class="mark" aria-label="Способы связи" aria-controls="socials" aria-expanded="false">
         <svg viewBox="0 0 52 46" aria-hidden="true"><path d="M3 4H18M10 4V36H32V28M20 11H31C54 11 54 42 31 42H20M24 11V42" stroke="currentColor" stroke-width="2.6" fill="none"/></svg>
       </button>
@@ -87,9 +88,10 @@
         <a href="mailto:medoyv@vk.com"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-email"/></svg> Почта</a>
       </div>
     </div>
-    <nav id="mainMenu" aria-label="Главное меню">
-      <a href="#works">Портфолио</a><a href="#prices">Услуги и цены</a><a href="#about">Обо мне</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a>
-    </nav>
+      <nav id="mainMenu" aria-label="Главное меню">
+        <a href="#works">Проекты</a><a href="#prices">Цены</a><a href="#about">Обо мне</a><a href="#faq">Вопросы</a><a href="#contacts">Контакты</a>
+      </nav>
+    </div>
     <div class="end">
       <a class="tg" href="https://t.me/medoyv" target="_blank" rel="noopener noreferrer" aria-label="Написать в Telegram"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-telegram"/></svg><span>Написать в Telegram</span></a>
       <button class="menuToggle circle" aria-expanded="false" aria-label="Меню" aria-controls="mainMenu"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-menu"/></svg><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-close"/></svg></button>
@@ -97,26 +99,44 @@
   </div>
 </header>
 <main id="top">
-  <section class="hero" aria-label="Проекты мебели" aria-roledescription="Карусель">
-    <div class="slides">
-      <img class="slide active" src="assets/kitchen-corner.jpg" srcset="assets/kitchen-corner-768.jpg 768w, assets/kitchen-corner.jpg 1536w" sizes="(max-width:980px) 1100px,100vw" fetchpriority="high" alt="Угловая кухня с оливковыми фасадами и деревянной полкой">
-      <img class="slide" src="assets/wardrobe-walnut.jpg" srcset="assets/wardrobe-walnut-768.jpg 768w, assets/wardrobe-walnut.jpg 1536w" sizes="(max-width:980px) 1100px,100vw" fetchpriority="low" alt="Шкаф с подсветкой в спальне" aria-hidden="true">
-      <img class="slide" src="assets/niche-window.jpg" srcset="assets/niche-window-768.jpg 768w, assets/niche-window.jpg 1536w" sizes="(max-width:980px) 1100px,100vw" fetchpriority="low" alt="Встроенная скамья и стеллажи у окна" aria-hidden="true">
+  <section class="hero wrap" aria-label="Проекты мебели">
+    <div class="categories" aria-label="Перейти к подборке" role="group">
+      <a href="#works" data-group="kitchens"><img src="assets/kitchen-corner-768.jpg" alt=""><span>Кухни <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-diag"/></svg></span></a>
+      <a href="#works" data-group="wardrobes"><img src="assets/wardrobe-walnut-768.jpg" alt=""><span>Шкафы <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-diag"/></svg></span></a>
+      <a href="#works" data-group="niches"><img src="assets/niche-window-768.jpg" alt=""><span>Ниши <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-diag"/></svg></span></a>
     </div>
-    <div class="wrap hero-inner">
-      <div class="intro">
-        <div class="eyebrow status">Принимаю заказы по России</div>
-        <h1>Мебель<br><em>по вашим размерам</em></h1>
-        <p>Проектирую мебель в Базис Мебельщик —<br> от эскиза до готового изделия.</p>
-        <div class="hero-actions"><a class="primary" href="#contactForm">Обсудить проект <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-diag"/></svg></a><a class="browse" href="#works"><span><span class="full-label">Смотреть </span>работы</span> <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg></a></div>
+    <div class="intro">
+      <h1>Мебель<br> по вашим<br> <em>размерам.</em></h1>
+      <p>Проектирую мебель в Базис Мебельщик — от&nbsp;эскиза до&nbsp;готового изделия.</p>
+      <div class="hero-actions">
+        <a class="primary dark" href="#contactForm">Обсудить проект <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-diag"/></svg></a>
+        <a class="browse" href="#works">Все проекты <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-down"/></svg></a>
       </div>
-      <div class="hero-bottom">
-        <div class="slider-controls">
-          <button class="circle prev" aria-label="Предыдущий проект"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-back"/></svg></button>
-          <button class="circle next" aria-label="Следующий проект"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-next"/></svg></button>
-          <span class="meter" aria-hidden="true"><b id="slideNo">01</b><span class="track"></span>03</span>
-        </div>
-        <button class="hero-project" aria-haspopup="dialog"><span aria-live="polite">Угловая кухня</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-diag"/></svg></button>
+    </div>
+    <div class="showroom" aria-label="Избранные проекты" role="region" aria-roledescription="Карусель">
+      <div class="slides">
+        <img class="slide active" src="assets/kitchen-compact.jpg" fetchpriority="high" alt="Кухня с дубовыми фасадами и полуостровом">
+        <img class="slide" src="assets/wardrobe-entry.jpg" fetchpriority="low" alt="Прихожая с подсветкой и встроенной скамьёй" aria-hidden="true">
+        <img class="slide" src="assets/niche-window.jpg" fetchpriority="low" alt="Скамья со встроенными ящиками у окна" aria-hidden="true">
+      </div>
+      <div class="cutout"></div>
+      <div class="picks" role="group" aria-label="Выбрать проект">
+        <button aria-pressed="true" aria-label="Кухня с полуостровом">01</button>
+        <button aria-pressed="false" aria-label="Прихожая со скамьёй">02</button>
+        <button aria-pressed="false" aria-label="Ниша у окна">03</button>
+      </div>
+      <div class="pin pin-a">
+        <button aria-expanded="false" aria-controls="featureA"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus"/></svg><span>Фасады</span></button>
+        <p hidden id="featureA"></p>
+      </div>
+      <div class="pin pin-b">
+        <button aria-expanded="false" aria-controls="featureB"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus"/></svg><span>Полуостров</span></button>
+        <p hidden id="featureB"></p>
+      </div>
+      <button class="hero-project" aria-haspopup="dialog"><span aria-live="polite">Кухня с полуостровом</span><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-diag"/></svg></button>
+      <div class="slider-controls">
+        <button class="circle prev" aria-label="Предыдущий проект"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-back"/></svg></button>
+        <button class="circle next" aria-label="Следующий проект"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-next"/></svg></button>
       </div>
     </div>
   </section>
@@ -169,7 +189,7 @@
       <img class="editorial" src="assets/project-model.jpg" srcset="assets/project-model-768.jpg 768w,assets/project-model.jpg 1536w" sizes="(max-width:800px) 95vw,48vw" width="1536" height="1024" loading="lazy" alt="Модель углового шкафа с деталями внутреннего наполнения">
       <div>
         <div class="eyebrow">Обо мне</div>
-        <h2>От замера<br><em>до производства</em></h2>
+        <h2>От замера<br> <em>до производства</em></h2>
         <p>Я проектирую корпусную мебель для частных заказчиков и мастерских. Учитываю скосы, ниши, розетки и то, чем вы пользуетесь каждый день.</p>
         <div class="rows skills">
           <details><summary><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-ruler"/></svg> Проектирование <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-plus"/></svg></summary><div class="answer">По вашим размерам создаю 3D-модель. Согласуем внешний вид, открывание фасадов и наполнение, прежде чем передать чертежи в цех.</div></details>
@@ -204,8 +224,8 @@
   <section id="contacts">
     <div class="wrap section split">
       <div>
-        <div class="eyebrow status">Принимаю заказы</div>
-        <h2>Обсудим<br><em>ваш проект?</em></h2>
+        <div class="eyebrow status">Принимаю заказы по России</div>
+        <h2>Обсудим<br> <em>ваш проект?</em></h2>
         <div class="social-list">
           <a href="https://t.me/medoyv" rel="noopener noreferrer" target="_blank"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-telegram"/></svg> @medoyv <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-diag"/></svg></a>
           <a href="mailto:medoyv@vk.com"><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-email"/></svg> medoyv@vk.com <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><use href="#i-diag"/></svg></a>

@@ -146,17 +146,74 @@ function bindSlider(area, swipeArea, step) {
 
 const slides = all('.slide');
 const featured = slides.map(slide => cards.find(card => card.dataset.image === slide.getAttribute('src')));
-const captions = ['Угловая кухня', 'Шкаф с подсветкой', 'Ниша у окна'];
+const picks = all('.picks button');
+const pins = all('.pin');
+const features = [
+  [
+    [73,31,'Фасады','Матовые оливковые фасады сочетаются с верхними шкафами под дуб.'],
+    [31,68,'Полуостров','Со стороны кухни есть место для готовки, со стороны комнаты — для двух стульев.']
+  ],
+  [
+    [74,37,'Шкаф','Фасады до потолка скрывают верхнюю одежду и сезонные вещи.'],
+    [40,68,'Скамья','В нише удобно переобуваться. Под сиденьем есть выдвижные ящики.']
+  ],
+  [
+    [77,35,'Стеллаж','Открытые полки по бокам окна оставляют место для книг и светильника.'],
+    [38,66,'Ящики','Встроенные ящики под скамьёй открываются со стороны комнаты.']
+  ]
+];
 let slideIndex = 0;
-bindSlider(hero, hero, offset => {
-  slideIndex = (slideIndex + offset + slides.length) % slides.length;
+function closePins() {
+  for (const pin of pins) {
+    pin.querySelector('p').hidden = true;
+    pin.querySelector('button').setAttribute('aria-expanded', 'false');
+  }
+}
+function selectSlide(index) {
+  closePins();
+  slideIndex = (index + slides.length) % slides.length;
   slides.forEach((slide, i) => {
     slide.classList.toggle('active', i === slideIndex);
     slide.setAttribute('aria-hidden', String(i !== slideIndex));
+    picks[i].setAttribute('aria-pressed', String(i === slideIndex));
   });
-  $('#slideNo').textContent = String(slideIndex + 1).padStart(2, '0');
-  $('.track').style.setProperty('--offset', slideIndex * 100 + '%');
-  $('.hero-project span').textContent = captions[slideIndex];
+  pins.forEach((pin, i) => {
+    const [x, y, label, description] = features[slideIndex][i];
+    pin.style.setProperty('--x', x + '%');
+    pin.style.setProperty('--y', y + '%');
+    pin.querySelector('span').textContent = label;
+    pin.querySelector('p').textContent = description;
+  });
+  $('.hero-project span').textContent = picks[slideIndex].getAttribute('aria-label');
+}
+pins.forEach(pin => {
+  const button = pin.querySelector('button');
+  const message = pin.querySelector('p');
+  button.addEventListener('click', () => {
+    const show = message.hidden;
+    closePins();
+    message.hidden = !show;
+    button.setAttribute('aria-expanded', String(show));
+  });
+});
+document.addEventListener('click', event => {
+  if (!event.target.closest('.pin')) closePins();
+});
+document.addEventListener('focusin', event => {
+  if (!event.target.closest('.pin:has(p:not([hidden]))')) closePins();
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closePins();
+});
+picks.forEach((pick, index) => pick.addEventListener('click', () => selectSlide(index)));
+bindSlider(hero, $('.showroom'), offset => selectSlide(slideIndex + offset));
+selectSlide(0);
+
+all('.categories a, .browse').forEach(link => {
+  link.addEventListener('click', () => {
+    const group = link.dataset.group || 'all';
+    filters.find(button => button.dataset.filter === group).click();
+  });
 });
 
 const modal = $('#projectModal');

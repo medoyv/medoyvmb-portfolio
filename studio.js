@@ -8,7 +8,7 @@ const header = $('#header');
 const menu = $('.menuToggle');
 const socials = $('#socials');
 const mark = $('.mark');
-const quick = $('.quick');
+const quick = $('.dock');
 const hero = $('.hero');
 const contacts = $('#contacts');
 
@@ -70,7 +70,7 @@ document.addEventListener('keydown', event => {
 mobile.addEventListener('change', () => toggleMenu(false));
 
 function updateHeader() {
-  const belowIntro = hero.getBoundingClientRect().bottom < 100;
+  const belowIntro = hero.getBoundingClientRect().bottom < innerHeight - 80;
   const beforeContacts = contacts.getBoundingClientRect().top > innerHeight - 20;
   header.classList.toggle('scrolled', scrollY > 38);
   quick.classList.toggle('visible', belowIntro && beforeContacts);
@@ -82,12 +82,12 @@ updateHeader();
 const cards = all('.project-card');
 const filters = all('.filter');
 const more = $('#moreProjects');
-const limit = 6;
+const limit = 9;
 let selection = cards;
-let expanded = false;
+let shown = limit;
 
 function renderCards(animateFrom = Infinity) {
-  const visible = expanded ? selection : selection.slice(0, limit);
+  const visible = selection.slice(0, shown);
   cards.forEach(card => {
     const index = visible.indexOf(card);
     card.hidden = index < 0;
@@ -99,28 +99,33 @@ function renderCards(animateFrom = Infinity) {
       ], { duration: 370, delay: (index - animateFrom) * 40, fill: 'backwards', easing: 'ease-out' });
     }
   });
+const left = selection.length - visible.length;
   more.hidden = selection.length <= limit;
-  more.setAttribute('aria-expanded', String(expanded));
-  more.firstChild.textContent = expanded ? 'Свернуть ' : 'Показать ещё ' + (selection.length - limit) + ' ';
-  more.querySelector('use').setAttribute('href', expanded ? '#i-up' : '#i-plus');
+  more.setAttribute('aria-expanded', String(!left));
+  more.firstChild.textContent = left ? 'Показать ещё ' + Math.min(limit,left) + ' ' : 'Свернуть ';
+  more.querySelector('use').setAttribute('href', left ? '#i-plus' : '#i-up');
+  $('#resultCount').textContent = visible.length + ' из ' + selection.length;
 }
 filters.forEach(button => button.addEventListener('click', () => {
   if (button.getAttribute('aria-pressed') === 'true') return;
   filters.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
   const filter = button.dataset.filter;
-  selection = cards.filter(card => filter === 'all' || card.dataset.category === filter);
-  expanded = false;
+  selection = cards.filter(card => filter === 'all' || card.dataset.category.split(' ').includes(filter));
+  shown = limit;
   renderCards(0);
 }));
 more.addEventListener('click', () => {
-  expanded = !expanded;
-  renderCards(expanded ? limit : Infinity);
-  if (expanded) {
-    selection[limit].focus({ preventScroll: true });
-    selection[limit].scrollIntoView({ block: 'nearest' });
+if (shown < selection.length) {
+    const first = shown;
+    shown += limit;
+    renderCards(first);
+    selection[first].focus({preventScroll:true});
+    selection[first].scrollIntoView({block:'start'});
   } else {
+    shown = limit;
+    renderCards();
     $('#works').scrollIntoView();
-    filters[0].focus({ preventScroll: true });
+    filters[0].focus({preventScroll:true});
   }
 });
 renderCards();
@@ -224,6 +229,7 @@ function renderProject() {
   const card = collection[projectIndex];
   const title = card.querySelector('.project-name').textContent;
   $('#modalTitle').textContent = title;
+  $('#projectChat').href = 'https://t.me/medoyv?text=' + encodeURIComponent('Здравствуйте! Меня заинтересовал проект «' + title + '» на medoyvmb.site. Хочу обсудить размеры и стоимость.');
   $('#modalType').textContent = card.dataset.type;
   $('#modalDesc').textContent = card.dataset.desc;
   $('.position').textContent = (projectIndex + 1) + ' / ' + collection.length;

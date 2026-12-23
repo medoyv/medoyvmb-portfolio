@@ -248,8 +248,8 @@ details[open] .answer { animation: appear .35s var(--ease) }
 .alternatives .outline { padding-inline: 14px; gap: 8px; border-color: #ffffff66; font-size: 14px }
 #contactForm small { display: block; color: #c9d2c8; font-size: 13px }
 footer .wrap { border-top: 1px solid #ffffff38; padding-block: 28px calc(28px + env(safe-area-inset-bottom)); gap: 24px }
-.quick { position: fixed; z-index: 4; bottom: calc(20px + env(safe-area-inset-bottom)); right: 20px; width: 54px; height: 54px; background: var(--ink); color: var(--lime); border: 1px solid #ffffff85; box-shadow: 0 5px 22px #122e2638; visibility: hidden; opacity: 0; transform: translateY(14px); transition: opacity .32s,transform .36s var(--ease),visibility .32s,background-color .3s,color .3s }
-.quick.visible { visibility: visible; opacity: 1; transform: translateY(0) }
+.dock { position: fixed; display: flex; align-items: center; gap: 8px; z-index: 4; bottom: calc(20px + env(safe-area-inset-bottom)); right: 20px;  visibility: hidden; opacity: 0; transform: translateY(14px); transition: opacity .32s,transform .36s var(--ease),visibility .32s,background-color .3s,color .3s }
+.dock.visible { visibility: visible; opacity: 1; transform: translateY(0) }
 .quick .icon { width: 23px; height: 23px }
 
 /* Project viewer */
@@ -389,7 +389,7 @@ dialog .circle { border-color: #b6c1b2 }
   footer .wrap { flex-wrap: wrap }
   footer nav { order: 2; width: 100%; gap: 8px 18px; flex-wrap: wrap }
   .review { flex-direction: column; align-items: flex-start }
-  .quick { width: 46px; height: 46px; right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)) }
+  .dock { right: 12px; bottom: calc(14px + env(safe-area-inset-bottom)) }
   .quick .icon { width: 20px }
 }
 @media (max-width: 620px) {
@@ -463,4 +463,31 @@ dialog .circle { border-color: #b6c1b2 }
 @media (prefers-reduced-motion: reduce) {
   *,*::before,*::after { scroll-behavior: auto !important; transition-duration: 0s !important; animation: none !important }
   :is(a,button,summary):active,.project-card:hover :is(img,.blueprint) { transform: none }
+}
+
+/* Каталог квартиры */
+.portfolio-heading { flex-direction:row;align-items:center;gap:8px }
+#resultCount { color:var(--muted);font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums }
+.filters { margin-bottom:30px }
+.filter { padding-inline:16px;gap:9px }
+.filter small { opacity:.78;font-size:.8em }
+.concept-label { display:block;color:var(--muted);margin-top:5px;font-size:13px }
+.quick,.consult { height:54px;background:var(--ink);color:var(--lime);border-radius:60px;box-shadow:0 4px 20px #132f2438;border:1px solid #ffffff85 }
+.quick {width:54px}
+.consult {display:flex;align-items:center;gap:12px;padding:0 21px;font-size:15px;font-weight:750;background:var(--lime);color:var(--deep)}
+.consult:hover { background:white }
+#modalContact {display:flex;width:fit-content;margin-top:12px}
+#projectChat {gap:12px}
+html {scroll-padding-bottom:90px}
+@media(max-width:760px){
+  .quick,.consult {height:46px}
+  .quick {width:46px}
+  .consult {font-size:13px;padding:0 16px;gap:8px}
+  .filters {gap:6px;margin-bottom:22px}
+  .filter {padding-inline:11px;gap:6px;font-size:13px;min-height:38px}
+  #resultCount {font-size:13px}
+  #works {padding-top:30px}
+  .portfolio-heading h2 {font-size:clamp(28px,8vw,42px)}
+  .details .slider-controls {margin-top:12px}
+  #modalContact {font-size:14px}
 }
